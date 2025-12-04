@@ -1,7 +1,7 @@
 <?php 
 include('../includes/connect.php'); 
 include('../functions/common_function.php');
-session_start();
+ session_start();
 ?>
 
 <!DOCTYPE html>
@@ -35,9 +35,9 @@ session_start();
                 <div class="col-lg-6 col-xl-5 my-5">
                     <form action="" method="post">
                         <div class="form-outline mb-4">
-                            <label class="form-label">Username</label>
-                            <input type="text" class="form-control" name="user_username"
-                                placeholder="Enter your username" required>
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" name="user_email"
+                                placeholder="Enter your Email" required>
                         </div>
                         <div class="form-outline mb-4">
                             <label class="form-label">Password</label>
@@ -63,10 +63,10 @@ session_start();
 <?php
 
 if (isset($_POST['user_login'])) {
-    $username = $_POST['user_username'];
+    $user_email = $_POST['user_email'];
     $password = $_POST['user_password'];
 
-    $query = "SELECT * FROM `user_table` WHERE username='$username'";
+    $query = "SELECT * FROM `user_table` WHERE user_email='$user_email'";
     $result = mysqli_query($con, $query);
 
     if (mysqli_num_rows($result) > 0) {
@@ -76,6 +76,9 @@ if (isset($_POST['user_login'])) {
         if (password_verify($password, $row['user_password']) || $password === $row['user_password']) {
             $_SESSION['username'] = $row['username'];
             $_SESSION['id'] = $row['user_id'];
+            // echo "<pre>";
+            // print_r($_SESSION);
+            // exit();
             $user_ip = getIPAddress();
 
             // Check cart items

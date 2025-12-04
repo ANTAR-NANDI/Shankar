@@ -90,7 +90,7 @@ if(isset($_POST['user_register'])){
     $email = $_POST['user_email'];
     $password = $_POST['user_password'];
     $conf_password = $_POST['conf_user_password'];
-    $address = $_POST['user_address'];
+   $address = mysqli_real_escape_string($con, $_POST['user_address']);
     $contact = $_POST['user_contact'];
     $image = $_FILES['user_image']['name'];
     $tmp_image = $_FILES['user_image']['tmp_name'];

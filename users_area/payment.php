@@ -35,14 +35,21 @@ include('../functions/common_function.php');
 
         <!-- php code to access user id -->
         <?php
-$user_ip=getIPAddress();
-$get_user="Select * from `user_table` where user_ip='$user_ip'";
+// $user_ip=getIPAddress();
+// echo "<pre>";
+// print_r($_SESSION);
+// exit();
+$user_id=$_SESSION['id'];
+
+
+$get_user="Select * from `user_table` where user_id='$user_id'";
 $result=mysqli_query($con,$get_user);
 $run_query=mysqli_fetch_array($result);
-$user_id=$run_query['user_id'];
+// $user_id=$run_query['user_id'];
 
 ?>
-
+              
+                   
         <div class="containrcontainer-fluid p-0">
 
             <!-- Welcome page -->

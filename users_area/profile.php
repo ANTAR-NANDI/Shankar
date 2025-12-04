@@ -295,11 +295,11 @@
 
                 if(!isset($_SESSION['username'])){
                     echo "<li class='nav-item'>
-                    <a class='nav-link fw-bold active' href='./users_area/user_login.php'>Login</a>
+                    <a class='nav-link fw-bold active' href='user_login.php'>Login</a>
                 </li>";
                 } else{
                     echo "<li class='nav-item'>
-                    <a class='nav-link fw-bold' href='./users_area/user_login.php'>Logout</a>
+                    <a class='nav-link fw-bold' href='logout.php'>Logout</a>
                 </li>";
                 
                 }

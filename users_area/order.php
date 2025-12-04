@@ -4,9 +4,10 @@
 include('../includes/connect.php'); 
 include('../functions/common_function.php');
 
-if(isset($_GET['user_id'])){
+if (isset($_GET['user_id'])) {
     $user_id = $_GET['user_id'];
 }
+
 
 // getting total items and total price of all items
 $get_ip_address = getIPAddress();
