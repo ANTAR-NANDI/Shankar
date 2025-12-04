@@ -1,0 +1,28 @@
+/* for admin area */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+/*.admin_image{
+    width: 100px;
+    object-fit: contain;
+} */
+ 
+/* for body */
+.logo{
+    width: 5%;
+    height: 5%;
+}
+.caro-img{
+    width: 20px;
+    height: 20px;
+}
+
+.card-img-top{
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+
