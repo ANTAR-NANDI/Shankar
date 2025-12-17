@@ -76,22 +76,21 @@ if (isset($_POST['user_login'])) {
         if (password_verify($password, $row['user_password']) || $password === $row['user_password']) {
             $_SESSION['username'] = $row['username'];
             $_SESSION['id'] = $row['user_id'];
-            // echo "<pre>";
-            // print_r($_SESSION);
-            // exit();
+            
             $user_ip = getIPAddress();
-
+$user_id = $_SESSION['id'];
             // Check cart items
-            $cart_query = "SELECT * FROM `cart_details` WHERE ip_address='$user_ip'";
+            $cart_query = "SELECT * FROM `cart_details` WHERE user_id='$user_id'";
             $cart_result = mysqli_query($con, $cart_query);
 
             echo "<script>alert('Successful login')</script>";
-            
-            if (mysqli_num_rows($cart_result) > 0) {
-                echo "<script>window.open('payment.php','_self')</script>";
-            } else {
                 echo "<script>window.open('profile.php','_self')</script>";
-            }
+            
+            // if (mysqli_num_rows($cart_result) > 0) {
+            //     echo "<script>window.open('payment.php','_self')</script>";
+            // } else {
+            //     echo "<script>window.open('profile.php','_self')</script>";
+            // }
         } else {
             echo "<script>alert('Invalid password')</script>";
         }

@@ -2,7 +2,7 @@
 //including connect file
 //include('./includes/connect.php');
 
-
+// session_start();
 // getting products
 function getproducts(){
     global $con;
@@ -293,8 +293,11 @@ function cart(){
         global $con;
         $get_ip_add = getIPAddress();
         $get_product_id=$_GET['add_to_cart'];
-        
-        $select_query="Select * from `cart_details` where ip_address='$get_ip_add' and product_id=$get_product_id";
+         $user_id=$_SESSION['id'];
+        // echo "<pre>";
+        // print_r($_SESSION);
+        // exit();
+        $select_query="Select * from `cart_details` where user_id='$user_id' and product_id=$get_product_id";
         $result_query=mysqli_query($con,$select_query);
         $num_of_rows=mysqli_num_rows($result_query);
         if($num_of_rows>0){
@@ -316,17 +319,26 @@ function cart_item(){
     if(isset($_GET['add_to_cart'])){
         global $con;
         $get_ip_add = getIPAddress();
-        
-        $select_query="Select * from `cart_details` where ip_address='$get_ip_add'";
+         $user_id = $_SESSION['id'];
+        $select_query="Select * from `cart_details` where user_id='$user_id'";
         $result_query=mysqli_query($con,$select_query);
         $count_cart_items=mysqli_num_rows($result_query);
-        }else{
+        }
+            if(isset($_SESSION['id']))
+            {
         global $con;
         $get_ip_add = getIPAddress();
+        //$count_cart_items = 0;
+          $user_id = $_SESSION['id'];
         
-        $select_query="Select * from `cart_details` where ip_address='$get_ip_add'";
+        $select_query="Select * from `cart_details` where user_id='$user_id'";
         $result_query=mysqli_query($con,$select_query);
         $count_cart_items=mysqli_num_rows($result_query);
+            }
+        
+        
+        else{
+            $count_cart_items = 0;
         }
         echo $count_cart_items;
 }
@@ -336,7 +348,9 @@ function total_cart_price(){
     global $con;
     $get_ip_add = getIPAddress();
     $total_price=0;
-    $cart_query = "Select * from `cart_details` where ip_address='$get_ip_add'";
+         $user_id = $_SESSION['id'];
+
+    $cart_query = "Select * from `cart_details` where user_id='$user_id'";
     $result = mysqli_query($con,$cart_query);
     while($row=mysqli_fetch_array($result)){
         $product_id=$row['product_id'];
@@ -355,14 +369,13 @@ function total_cart_price(){
 function get_user_order_details(){
     global $con;
     $username=$_SESSION['username'];
+         $user_id = $_SESSION['id'];
     
-    $get_details="Select * from `user_table` where username='$username'";
+    $get_details="Select * from `user_table` where user_id='$user_id'";
     $result_query=mysqli_query($con, $get_details);
     while($row_query=mysqli_fetch_array($result_query)){
         $user_id=$row_query['user_id'];
-    //     echo "<pre>";
-    // print_r($user_id);
-    // exit();
+   
         if(!isset($_GET['edit_account'])){
             if(!isset($_GET['my_orders'])){
                if(!isset($_GET['delete_account'])){
@@ -1245,20 +1258,29 @@ function addToCart() {
     if (isset($_GET['add_to_cart'])) {
         $product_id = $_GET['add_to_cart'];
         $ip = getIPAddress();
+        if(isset($_SESSION['id']))
+        {
+ $user_id=$_SESSION['id'];
 
         // condition to check isset or not
-        $check_query = "SELECT * FROM `cart_details` WHERE ip_address='$ip' AND product_id=$product_id";
+        $check_query = "SELECT * FROM `cart_details` WHERE user_id='$user_id' AND product_id=$product_id";
         $result = mysqli_query($con, $check_query);
 
         if (mysqli_num_rows($result) > 0) {
             echo "<script>alert('This product is already added to cart!');</script>";
             echo "<script>window.open('search_paper.php','_self');</script>";
         } else {
-            $insert_query = "INSERT INTO `cart_details` (product_id, ip_address, quantity) VALUES ($product_id, '$ip', 1)";
+            $insert_query = "INSERT INTO `cart_details` (product_id,user_id, ip_address, quantity) VALUES ($product_id,$user_id, '$ip', 1)";
             mysqli_query($con, $insert_query);
             echo "<script>alert('Product added to cart successfully!');</script>";
             echo "<script>window.open('search_paper.php','_self');</script>";
         }
+        }
+        else{
+            echo "<script>window.open('../users_area/user_login.php','_self');</script>";
+
+        }
+        
     }
 }
 

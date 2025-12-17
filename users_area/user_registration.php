@@ -117,9 +117,11 @@ if(isset($_POST['user_register'])){
 
         if($insert_result){
             $_SESSION['username'] = $username;
+//  $user_id =  $_SESSION['id'];
+                echo "<script>window.open('user_login.php','_self')</script>";
 
             // Check cart items
-            $cart_query = "SELECT * FROM `cart_details` WHERE ip_address='$user_ip'";
+            $cart_query = "SELECT * FROM `cart_details` WHERE user_id='$user_id'";
             $cart_result = mysqli_query($con, $cart_query);
             if(mysqli_num_rows($cart_result) > 0){
                 echo "<script>alert('You have items in your cart!')</script>";

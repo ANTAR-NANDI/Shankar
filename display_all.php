@@ -255,7 +255,7 @@
         <!-- Cart -->
         <div class="bg-light text-center py-1">
             <h3 class="fw-bold m-0">Products Store</h3>
-            <p class="">Lorem ipsum dolor sit amet.</p>
+            <!-- <p class="">Lorem ipsum dolor sit amet.</p> -->
         </div>
 
         <div class="row px-1">

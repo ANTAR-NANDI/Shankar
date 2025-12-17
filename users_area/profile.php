@@ -307,7 +307,7 @@
                 ?>
                 <!-- Cart -->
                 <li class="nav-item">
-                    <a class="nav-link" href="cart.php">
+                    <a class="nav-link" href="../cart.php">
                         <i class="fa-solid fa-cart-arrow-down text-warning"></i>
                         <sup class="text-light"><?php cart_item(); ?></sup>
                     </a>
